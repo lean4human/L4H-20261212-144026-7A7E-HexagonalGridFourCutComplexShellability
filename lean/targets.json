@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-144026-7A7E-HexagonalGridFourCutComplexShellability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $m,n$, is the four-cut complex $\\Delta_4(H_{1\\times m\\times n})$ shellable? This is the case $k=4$ of Chandrakar's Question 5.1.\n\nFor a graph $G$ with vertex set $V$, the facets of $\\Delta_4(G)$ are the sets $V\\setminus T$ for which $T\\subseteq V$, $|T|=4$, and the induced subgraph $G[T]$ is disconnected. The faces are all subsets of these facets.\n\nA shelling is an ordering $F_1,\\ldots,F_s$ of all the facets such that for every $1\\le i<j\\le s$ there are $1\\le \\ell<j$ and $v\\in F_j\\setminus F_i$ with $F_\\ell\\cap F_j=F_j\\setminus\\{v\\}$. If there are no facets, the complex is void and the empty ordering is a shelling.",
+          "title": "Shellability of four-cut complexes of single-layer hexagonal grid graphs",
+          "value": "This case extends shellability for the same hexagonal grids from deletion of three vertices to deletion of four. The facet criterion links topology to the combinatorics of disconnected induced subgraphs."
+        },
+        "zh": {
+          "statement": "对任意正整数 $m,n$，四割复形 $\\Delta_4(H_{1\\times m\\times n})$ 是否可壳？这是 Chandrakar 第 5.1 问中 $k=4$ 的情形。\n\n设图 $G$ 的顶点集为 $V$。$\\Delta_4(G)$ 的极大面为所有满足以下条件的 $V\\setminus T$：$T\\subseteq V$，$|T|=4$，且诱导子图 $G[T]$ 不连通。各极大面的所有子集构成复形的面。\n\n一个壳序是所有极大面的排序 $F_1,\\ldots,F_s$，使得对每个 $1\\le i<j\\le s$，都存在 $1\\le \\ell<j$ 和 $v\\in F_j\\setminus F_i$，满足 $F_\\ell\\cap F_j=F_j\\setminus\\{v\\}$。若没有极大面，所得复形为虚复形，空排序是一个壳序。",
+          "title": "单层六边形网格图的四割复形是否可壳",
+          "value": "这一情形把同一六边形网格图族的可壳性从删除三个顶点推进到删除四个顶点。极大面的壳序判据把复形的拓扑与不连通诱导子图的组合结构联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Himanshu Chandrakar"
+        ],
+        "locator": "Question Five dot One on page seventeen of the third preprint version, for cut size four and all positive grid dimensions.",
+        "path": "README.md",
+        "prior_credit": "Himanshu Chandrakar posed the question for all cut sizes starting at four. The same preprint proves shellability at cut size three. Trureturing formalized an affirmative answer at cut size four for every positive pair of grid dimensions.",
+        "revision": "bb430e8d7891812333b7f27b5aae767f82307e05",
+        "sha256": "f61159b179aebd9dabb63894213ba6cdcc462953128847e76db8359feaf9c68f"
+      },
+      "state": "preparing",
+      "target_digest": "98e0fe3188c78b9e7d55e6720d8b72c4908e298b05cd79013557ad4bb96e010b"
+    }
+  }
 }
