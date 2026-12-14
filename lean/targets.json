@@ -31,8 +31,8 @@
         "locator": "Question Five dot One on page seventeen of the third preprint version, for cut size four and all positive grid dimensions.",
         "path": "README.md",
         "prior_credit": "Himanshu Chandrakar posed the question for all cut sizes starting at four. The same preprint proves shellability at cut size three. Trureturing formalized an affirmative answer at cut size four for every positive pair of grid dimensions.",
-        "revision": "bb430e8d7891812333b7f27b5aae767f82307e05",
-        "sha256": "f61159b179aebd9dabb63894213ba6cdcc462953128847e76db8359feaf9c68f"
+        "revision": "643cf8aad6c688ccde0445be5b2fb277305a4f8c",
+        "sha256": "c10c5e4f1f9f7367e8e80a8268c10b68db60a0e855dd75e18cda197a83606e37"
       },
       "state": "preparing",
       "target_digest": "98e0fe3188c78b9e7d55e6720d8b72c4908e298b05cd79013557ad4bb96e010b"
