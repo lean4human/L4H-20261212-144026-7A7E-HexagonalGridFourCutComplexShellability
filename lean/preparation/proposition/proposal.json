@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $m,n$, is the four-cut complex $\\Delta_4(H_{1\\times m\\times n})$ shellable? This is the case $k=4$ of Chandrakar's Question 5.1.",
+      "id": "four-cut-target",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 1 ≤ m → 1 ≤ n → chandrakarHasCutShelling (chandrakarHexagonalGrid m n) 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $H_{1\\times m\\times n}$ is the simple graph from Definition 2.1. Its vertex labels are the integers in $[1,2m+2n+2mn]$. All intervals below contain only integers and include both endpoints. The undirected edge set is the union of four families.",
+      "id": "grid-labels-and-adjacency",
+      "lean_fragment": "/-- The graph in Definition 2.1, with paper label v.val + 1 at vertex v. -/\ndef chandrakarHexagonalGrid (m n : ℕ) : SimpleGraph (Fin (2 * m + 2 * n + 2 * m * n)) where\n  Adj u v :=\n    chandrakarForwardEdge m n (u.val + 1) (v.val + 1) ∨\n    chandrakarForwardEdge m n (v.val + 1) (u.val + 1)\n  symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n  loopless := by",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m,n$ be positive integers, and set $q=n+mn$ and $h=m+q$.",
+      "id": "grid-offsets",
+      "lean_fragment": "private abbrev chandrakarGridOffset (m n : ℕ) : ℕ := n + m * n\n\nprivate abbrev chandrakarGridHalf (m n : ℕ) : ℕ := m + chandrakarGridOffset m n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_1&=\\bigl\\{\\{i,i+h\\}:i\\in[1,m]\\cup[q+1,h]\\bigr\\},\\\\",
+      "id": "edge-family-one",
+      "lean_fragment": "  (1 ≤ i ∧ (i ≤ m ∨ chandrakarGridOffset m n + 1 ≤ i ∧ i ≤ chandrakarGridHalf m n) ∧\n    j = i + chandrakarGridHalf m n) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_2&=\\bigl\\{\\{i,i+q\\}:i\\in[m+1,h]\\bigr\\},\\\\",
+      "id": "edge-family-two",
+      "lean_fragment": "  (m + 1 ≤ i ∧ i ≤ chandrakarGridHalf m n ∧ j = i + chandrakarGridOffset m n) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_3&=\\bigl\\{\\{i,i+h+1\\}:i\\in[1,h-1]\\bigr\\},\\\\",
+      "id": "edge-family-three",
+      "lean_fragment": "  (1 ≤ i ∧ i ≤ chandrakarGridHalf m n - 1 ∧ j = i + chandrakarGridHalf m n + 1) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_4&=\\bigcup_{t=1}^{n-1}\\bigl\\{\\{i,i+h+2\\}:t(m+1)\\le i\\le t(m+1)+m-1\\bigr\\}.",
+      "id": "edge-family-four",
+      "lean_fragment": "  (∃ t : Fin n, 1 ≤ t.val ∧ t.val * (m + 1) ≤ i ∧\n    i ≤ t.val * (m + 1) + m - 1 ∧ j = i + chandrakarGridHalf m n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fourth family is empty when $n=1$.",
+      "id": "empty-fourth-family",
+      "lean_fragment": "  (∃ t : Fin n, 1 ≤ t.val ∧ t.val * (m + 1) ≤ i ∧\n    i ≤ t.val * (m + 1) + m - 1 ∧ j = i + chandrakarGridHalf m n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$ with vertex set $V$, the facets of $\\Delta_4(G)$ are the sets $V\\setminus T$ for which $T\\subseteq V$, $|T|=4$, and the induced subgraph $G[T]$ is disconnected. The faces are all subsets of these facets.",
+      "id": "cut-facets-and-faces",
+      "lean_fragment": "private abbrev chandrakarDisconnectedSet {V : Type*} (G : SimpleGraph V) (k : ℕ) :=\n  {T : Finset V // T.card = k ∧ ¬ (G.induce (↑T : Set V)).Connected}\n\n/-- The faces lie in the complements of disconnected induced k-sets. -/\nprivate def chandrakarCutFaces {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Set (Finset V) :=\n  {F | ∃ T : chandrakarDisconnectedSet G k, F ⊆ T.valᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A shelling is an ordering $F_1,\\ldots,F_s$ of all the facets",
+      "id": "shelling-enumeration",
+      "lean_fragment": "def chandrakarHasCutShelling {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ (n : ℕ) (facets : Fin n ≃ {F : Finset V // Maximal (· ∈ chandrakarCutFaces G k) F}),\n    (∀ i, (facets i).val.card = Fintype.card V - k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $1\\le i<j\\le s$ there are $1\\le \\ell<j$ and $v\\in F_j\\setminus F_i$ with $F_\\ell\\cap F_j=F_j\\setminus\\{v\\}$.",
+      "id": "shelling-intersection",
+      "lean_fragment": "    ∀ ⦃i j⦄, i < j →\n      ∃ l < j, ∃ w ∈ (facets j).val \\ (facets i).val,\n        (facets l).val ∩ (facets j).val = (facets j).val \\ {w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If there are no facets, the complex is void and the empty ordering is a shelling.",
+      "id": "void-shelling",
+      "lean_fragment": "/-- A shelling enumerates the maximal faces and satisfies the paper's ridge criterion.\nThe empty enumeration covers the void complex. -/\ndef chandrakarHasCutShelling {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ (n : ℕ) (facets : Fin n ≃ {F : Finset V // Maximal (· ∈ chandrakarCutFaces G k) F}),\n    (∀ i, (facets i).val.card = Fintype.card V - k) ∧\n    ∀ ⦃i j⦄, i < j →\n      ∃ l < j, ∃ w ∈ (facets j).val \\ (facets i).val,\n        (facets l).val ∩ (facets j).val = (facets j).val \\ {w}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-643cf8aad6c688ccde0445be5b2fb277305a4f8c",
+  "reading": {
+    "en": {
+      "contribution": "This entry isolates the four-cut case and states its affirmative answer as a closed Lean proposition. It encodes the paper's one-based grid labels, the cut facets, and the shelling criterion.",
+      "credit": "Himanshu Chandrakar posed Question 5.1 on page 17 of arXiv:2512.21755v3, dated 9 December 2026, and proved the three-cut theorem. The cited Trureturing theorem ChandrakarHex.hasCutShelling_four supplies the affirmative four-cut result for all positive dimensions.",
+      "motivation": "Theorem 3.9 gives shellings at cut size three on every positive single-layer hexagonal grid. Question 5.1 asks whether shellability extends to larger cut sizes, motivated by SageMath computations on hexagonal line tilings. The four-cut case is the first size in that question.",
+      "statement": "For every pair of positive integers $m,n$, is the four-cut complex $\\Delta_4(H_{1\\times m\\times n})$ shellable? This is the case $k=4$ of Chandrakar's Question 5.1.\n\nFor a graph $G$ with vertex set $V$, the facets of $\\Delta_4(G)$ are the sets $V\\setminus T$ for which $T\\subseteq V$, $|T|=4$, and the induced subgraph $G[T]$ is disconnected. The faces are all subsets of these facets.\n\nA shelling is an ordering $F_1,\\ldots,F_s$ of all the facets such that for every $1\\le i<j\\le s$ there are $1\\le \\ell<j$ and $v\\in F_j\\setminus F_i$ with $F_\\ell\\cap F_j=F_j\\setminus\\{v\\}$. If there are no facets, the complex is void and the empty ordering is a shelling.",
+      "title": "Shellability of four-cut complexes of single-layer hexagonal grid graphs"
+    },
+    "zh": {
+      "contribution": "本条登记第 5.1 问中可独立作答的四割子问。冻结 Lean 按论文标号定义网格图，用断开四点集的补集生成极大面，并将壳序存在性表达为闭合命题。",
+      "credit": "Himanshu Chandrakar 在 arXiv:2512.21755v3（2026 年 12 月 9 日）第 17 页提出第 5.1 问，并在同文证明三割结论。所引 Trureturing 定理 ChandrakarHex.hasCutShelling_four 给出全部正网格尺寸的四割肯定解。",
+      "motivation": "Chandrakar 的定理 3.9 证明所有正尺寸单层六边形网格图的三割复形可壳。六边形线状铺砌的 SageMath 计算引出了第 5.1 问，四割是该问所涉及的第一个割数。",
+      "statement": "对任意正整数 $m,n$，四割复形 $\\Delta_4(H_{1\\times m\\times n})$ 是否可壳？这是 Chandrakar 第 5.1 问中 $k=4$ 的情形。\n\n设图 $G$ 的顶点集为 $V$。$\\Delta_4(G)$ 的极大面为所有满足以下条件的 $V\\setminus T$：$T\\subseteq V$，$|T|=4$，且诱导子图 $G[T]$ 不连通。各极大面的所有子集构成复形的面。\n\n一个壳序是所有极大面的排序 $F_1,\\ldots,F_s$，使得对每个 $1\\le i<j\\le s$，都存在 $1\\le \\ell<j$ 和 $v\\in F_j\\setminus F_i$，满足 $F_\\ell\\cap F_j=F_j\\setminus\\{v\\}$。若没有极大面，所得复形为虚复形，空排序是一个壳序。",
+      "title": "单层六边形网格图的四割复形是否可壳"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-144026-7A7E-HexagonalGridFourCutComplexShellability",
+  "review_scope": {
+    "boundary_cases": "m=1 或 n=1 仍在题域内。n=1 时第四族没有可用下标。虚复形对应 Fin 0 的空排序。所有正尺寸图至少有六个顶点。",
+    "correspondence": {
+      "conclusion": "wishpool_target_prop 断言对每对正整数 m,n，带标号单层网格图的普通四割复形存在壳序。",
+      "correspondence": "Fin 顶点加一对应论文标号。生成面来自断开四点集的补集，极大面双射和交集等式对应原文壳序判据。",
+      "definitions": "第 4 页定义 2.1 给出标签与四族边，第 6 页定义 2.5、2.6 及判据 (*) 给出普通割复形、壳序和虚复形约定。",
+      "hypotheses": "层数固定为一，m 和 n 各为任意正整数，割数固定为四。Lean 用自然数及两个正性前件表达尺寸域。",
+      "reviewer": "site-review-IZuzArHYE-eaL1RGvK5Qn7PyshHg-kvE5PcqWO3kt-E",
+      "scope": "目标覆盖第 5.1 问的四割子问。原问同样涵盖 k≥5 的实例，该页还分别讨论多层网格和一般二分图。",
+      "source_statement": "Chandrakar 第 17 页第 5.1 问对所有正整数 m,n 及 k≥4 询问 Δ_k(H_{1×m×n}) 是否可壳。本条取 k=4，并保留全部正网格尺寸。"
+    },
+    "dependencies": "冻结目标导入 Mathlib，用局部图、面族及壳序定义表达问题。固定 Solution.lean 锁定 Trureturing 提交 da0b69620b27e0306c29d3259039e8da7dea11e4 并引用 ChandrakarHex.hasCutShelling_four，为四割解答引文提供本地依据。",
+    "domains": "尺寸域为全体正整数对，顶点类型 Fin (2*m+2*n+2*m*n) 经 v.val+1 转成整数标签。边族的区间均为闭整数区间，壳序的 Fin 索引从零开始。",
+    "nonvacuity": "m=n=1 的断开四点集 {1,2,3,5} 给出极大面 {4,6}。其他正尺寸有 h≥5，前 h 个标签构成独立集，其中任取四点的补集即为极大面。",
+    "preparer": "site-publication-643cf8aad6c688ccde0445be5b2fb277305a4f8c",
+    "reviewer": "site-review-IZuzArHYE-eaL1RGvK5Qn7PyshHg-kvE5PcqWO3kt-E",
+    "source_sha256": "c10c5e4f1f9f7367e8e80a8268c10b68db60a0e855dd75e18cda197a83606e37",
+    "target_digest": "98e0fe3188c78b9e7d55e6720d8b72c4908e298b05cd79013557ad4bb96e010b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Himanshu Chandrakar"
+    ],
+    "locator": "Question Five dot One on page seventeen of the third preprint version, for cut size four and all positive grid dimensions.",
+    "path": "README.md",
+    "prior_credit": "Himanshu Chandrakar posed the question for all cut sizes starting at four. The same preprint proves shellability at cut size three. Trureturing formalized an affirmative answer at cut size four for every positive pair of grid dimensions.",
+    "revision": "643cf8aad6c688ccde0445be5b2fb277305a4f8c",
+    "sha256": "c10c5e4f1f9f7367e8e80a8268c10b68db60a0e855dd75e18cda197a83606e37"
+  },
+  "source_digest": "c10c5e4f1f9f7367e8e80a8268c10b68db60a0e855dd75e18cda197a83606e37",
+  "sources": {
+    "README.md": {
+      "sha256": "c10c5e4f1f9f7367e8e80a8268c10b68db60a0e855dd75e18cda197a83606e37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev chandrakarGridOffset (m n : ℕ) : ℕ := n + m * n\n\nprivate abbrev chandrakarGridHalf (m n : ℕ) : ℕ := m + chandrakarGridOffset m n\n\n/-- The four edge families, oriented from the smaller one-based label. -/\nprivate def chandrakarForwardEdge (m n i j : ℕ) : Prop :=\n  (1 ≤ i ∧ (i ≤ m ∨ chandrakarGridOffset m n + 1 ≤ i ∧ i ≤ chandrakarGridHalf m n) ∧\n    j = i + chandrakarGridHalf m n) ∨\n  (m + 1 ≤ i ∧ i ≤ chandrakarGridHalf m n ∧ j = i + chandrakarGridOffset m n) ∨\n  (1 ≤ i ∧ i ≤ chandrakarGridHalf m n - 1 ∧ j = i + chandrakarGridHalf m n + 1) ∨\n  (∃ t : Fin n, 1 ≤ t.val ∧ t.val * (m + 1) ≤ i ∧\n    i ≤ t.val * (m + 1) + m - 1 ∧ j = i + chandrakarGridHalf m n + 2)\n\n/-- The graph in Definition 2.1, with paper label v.val + 1 at vertex v. -/\ndef chandrakarHexagonalGrid (m n : ℕ) : SimpleGraph (Fin (2 * m + 2 * n + 2 * m * n)) where\n  Adj u v :=\n    chandrakarForwardEdge m n (u.val + 1) (v.val + 1) ∨\n    chandrakarForwardEdge m n (v.val + 1) (u.val + 1)\n  symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n  loopless := by\n    constructor\n    intro v h\n    have edge : chandrakarForwardEdge m n (v.val + 1) (v.val + 1) := h.elim id id\n    simp only [chandrakarForwardEdge, chandrakarGridHalf, chandrakarGridOffset] at edge\n    rcases edge with ⟨hi, range, eq⟩ | ⟨lo, hi, eq⟩ | ⟨_, _, eq⟩ | ⟨_, _, _, _, eq⟩\n    · rcases range with hi' | ⟨_, hi'⟩ <;> omega\n    · omega\n    · omega\n    · omega\n\nprivate abbrev chandrakarDisconnectedSet {V : Type*} (G : SimpleGraph V) (k : ℕ) :=\n  {T : Finset V // T.card = k ∧ ¬ (G.induce (↑T : Set V)).Connected}\n\n/-- The faces lie in the complements of disconnected induced k-sets. -/\nprivate def chandrakarCutFaces {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Set (Finset V) :=\n  {F | ∃ T : chandrakarDisconnectedSet G k, F ⊆ T.valᶜ}\n\n/-- A shelling enumerates the maximal faces and satisfies the paper's ridge criterion.\nThe empty enumeration covers the void complex. -/\ndef chandrakarHasCutShelling {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ (n : ℕ) (facets : Fin n ≃ {F : Finset V // Maximal (· ∈ chandrakarCutFaces G k) F}),\n    (∀ i, (facets i).val.card = Fintype.card V - k) ∧\n    ∀ ⦃i j⦄, i < j →\n      ∃ l < j, ∃ w ∈ (facets j).val \\ (facets i).val,\n        (facets l).val ∩ (facets j).val = (facets j).val \\ {w}\n\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 1 ≤ m → 1 ≤ n → chandrakarHasCutShelling (chandrakarHexagonalGrid m n) 4\n",
+    "state": "preparing",
+    "target_digest": "98e0fe3188c78b9e7d55e6720d8b72c4908e298b05cd79013557ad4bb96e010b"
+  },
+  "target_id": "proposition"
+}
