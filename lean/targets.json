@@ -24,6 +24,30 @@
           "value": "这一情形把同一六边形网格图族的可壳性从删除三个顶点推进到删除四个顶点。极大面的壳序判据把复形的拓扑与不连通诱导子图的组合结构联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "m=1 或 n=1 仍在题域内。n=1 时第四族没有可用下标。虚复形对应 Fin 0 的空排序。所有正尺寸图至少有六个顶点。",
+        "correspondence": {
+          "conclusion": "wishpool_target_prop 断言对每对正整数 m,n，带标号单层网格图的普通四割复形存在壳序。",
+          "correspondence": "Fin 顶点加一对应论文标号。生成面来自断开四点集的补集，极大面双射和交集等式对应原文壳序判据。",
+          "definitions": "第 4 页定义 2.1 给出标签与四族边，第 6 页定义 2.5、2.6 及判据 (*) 给出普通割复形、壳序和虚复形约定。",
+          "hypotheses": "层数固定为一，m 和 n 各为任意正整数，割数固定为四。Lean 用自然数及两个正性前件表达尺寸域。",
+          "reviewer": "site-review-IZuzArHYE-eaL1RGvK5Qn7PyshHg-kvE5PcqWO3kt-E",
+          "scope": "目标覆盖第 5.1 问的四割子问。原问同样涵盖 k≥5 的实例，该页还分别讨论多层网格和一般二分图。",
+          "source_statement": "Chandrakar 第 17 页第 5.1 问对所有正整数 m,n 及 k≥4 询问 Δ_k(H_{1×m×n}) 是否可壳。本条取 k=4，并保留全部正网格尺寸。"
+        },
+        "dependencies": "冻结目标导入 Mathlib，用局部图、面族及壳序定义表达问题。固定 Solution.lean 锁定 Trureturing 提交 da0b69620b27e0306c29d3259039e8da7dea11e4 并引用 ChandrakarHex.hasCutShelling_four，为四割解答引文提供本地依据。",
+        "domains": "尺寸域为全体正整数对，顶点类型 Fin (2*m+2*n+2*m*n) 经 v.val+1 转成整数标签。边族的区间均为闭整数区间，壳序的 Fin 索引从零开始。",
+        "evidence": {
+          "audit_sha256": "b5d6c9a23c9a73604909f6a4fff8fab6ffb8e983ad1342b45d04d75a248501a6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72086b4df29c022404b5d8079e8bd5b49183af141e66acccb0979e88819a1f94"
+        },
+        "nonvacuity": "m=n=1 的断开四点集 {1,2,3,5} 给出极大面 {4,6}。其他正尺寸有 h≥5，前 h 个标签构成独立集，其中任取四点的补集即为极大面。",
+        "preparer": "site-publication-643cf8aad6c688ccde0445be5b2fb277305a4f8c",
+        "reviewer": "site-review-IZuzArHYE-eaL1RGvK5Qn7PyshHg-kvE5PcqWO3kt-E",
+        "source_sha256": "c10c5e4f1f9f7367e8e80a8268c10b68db60a0e855dd75e18cda197a83606e37",
+        "target_digest": "98e0fe3188c78b9e7d55e6720d8b72c4908e298b05cd79013557ad4bb96e010b"
+      },
       "source": {
         "authors": [
           "Himanshu Chandrakar"
@@ -34,7 +58,7 @@
         "revision": "643cf8aad6c688ccde0445be5b2fb277305a4f8c",
         "sha256": "c10c5e4f1f9f7367e8e80a8268c10b68db60a0e855dd75e18cda197a83606e37"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98e0fe3188c78b9e7d55e6720d8b72c4908e298b05cd79013557ad4bb96e010b"
     }
   }
